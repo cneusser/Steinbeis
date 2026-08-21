@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr. Christian Neusser, Bewerbung Professur für Strategieentwicklung und Nachhaltigkeit, Steinbeis Hochschule</title>
+  <style>
+    :root {
+      --navy: #2B1B45;
+      --teal: #6D2E8E;
+      --gold: #F0A400;
+      --magenta:#00857D;
+      --light: #F4F7FA;
+      --text: #2C2C2C;
+      --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; line-height: 1.7; color: var(--text); background: var(--white); }
+    nav { position: fixed; top: 0; left: 0; right: 0; background: var(--navy); z-index: 1000; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; height: 60px; box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+    .nav-logo { color: var(--white); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.03em; }
+    .nav-logo span { color: var(--gold); }
+    .hamburger { display: flex; flex-direction: column; justify-content: space-between; width: 26px; height: 20px; cursor: pointer; }
+    .hamburger span { display: block; height: 3px; background: var(--white); border-radius: 2px; transition: all 0.3s; }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,8px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-8px); }
+    .nav-menu { display: none; position: fixed; top: 60px; left: 0; right: 0; background: var(--navy); flex-direction: column; padding: 1rem 0; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+    .nav-menu.open { display: flex; }
+    .nav-menu a { color: var(--white); text-decoration: none; padding: 0.75rem 2rem; font-size: 0.95rem; border-left: 3px solid transparent; transition: all 0.2s; }
+    .nav-menu a:hover { background: rgba(255,255,255,0.08); border-left-color: var(--gold); color: var(--gold); }
+    main { padding-top: 60px; }
+    section { padding: 4.5rem 1.5rem; }
+    section:nth-child(even) { background: var(--light); }
+    .container { max-width: 960px; margin: 0 auto; }
+    h2.section-title { font-size: 1.75rem; color: var(--navy); margin-bottom: 0.4rem; font-weight: 700; }
+    .section-bar { width: 60px; height: 4px; background: var(--gold); margin-bottom: 2.5rem; border-radius: 2px; }
+    h3 { color: var(--teal); font-size: 1.15rem; margin-bottom: 0.5rem; }
+
+    #hero { background: linear-gradient(135deg, var(--navy) 0%, #1A0F2B 60%, var(--magenta) 100%); color: var(--white); padding: 6rem 1.5rem 5rem; text-align: center; }
+    #hero h1 { font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 700; margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+    #hero .subtitle { font-size: 1.15rem; color: var(--gold); font-weight: 600; margin-bottom: 1rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    #hero .tagline { font-size: 1rem; color: rgba(255,255,255,0.80); max-width: 720px; margin: 0 auto 2rem; }
+    .hero-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.5rem; }
+    .badge { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); color: var(--white); padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+    .badge.gold { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+    .badge.magenta { background: var(--magenta); border-color: var(--magenta); color: var(--white); }
+    .cta-btn { display: inline-block; margin-top: 2rem; background: var(--gold); color: var(--navy); font-weight: 700; padding: 0.75rem 2rem; border-radius: 4px; text-decoration: none; font-size: 0.95rem; letter-spacing: 0.03em; transition: opacity 0.2s; }
+    .cta-btn:hover { opacity: 0.88; }
+
+    .profile-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+    @media (max-width: 680px) { .profile-grid { grid-template-columns: 1fr; } }
+    .profile-card { background: var(--white); border-top: 4px solid var(--teal); padding: 1.5rem; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+    .profile-card .icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+    .profile-card h4 { color: var(--navy); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem; }
+    .profile-card p { font-size: 0.92rem; color: #444; }
+
+    .criteria-table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-top: 1rem; font-size: 0.88rem; }
+    .criteria-table th { background: var(--navy); color: var(--white); text-align: left; padding: 0.8rem 1rem; font-weight: 700; font-size: 0.85rem; }
+    .criteria-table td { padding: 0.75rem 1rem; border-bottom: 1px solid #eee; vertical-align: top; }
+    .criteria-table tr:last-child td { border-bottom: none; }
+    .criteria-table .type { font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 10px; }
+    .type.muss { background: #DDF3E2; color: #2F7D32; }
+    .type.soll { background: #FFF3D9; color: #8a5a00; }
+    .status-full { color: #2F7D32; font-weight: 700; }
+    .status-part { color: #b07800; font-weight: 700; }
+
+    .acad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.5rem; }
+    @media (max-width: 600px) { .acad-grid { grid-template-columns: 1fr; } }
+    .acad-card { border-left: 4px solid var(--gold); padding: 1rem 1.25rem; background: var(--white); border-radius: 0 4px 4px 0; box-shadow: 0 1px 5px rgba(0,0,0,0.06); }
+    .acad-card .degree { font-weight: 700; color: var(--navy); font-size: 1rem; }
+    .acad-card .inst { color: var(--teal); font-size: 0.9rem; margin-bottom: 0.25rem; }
+    .acad-card .years { display: inline-block; background: var(--navy); color: var(--white); font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 12px; font-weight: 600; margin-bottom: 0.4rem; }
+    .acad-card .note { font-size: 0.85rem; color: #555; font-style: italic; }
+
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(to bottom, var(--teal), var(--navy)); border-radius: 2px; }
+    .tl-item { position: relative; margin-bottom: 2rem; padding-left: 1.5rem; }
+    .tl-item::before { content: ''; position: absolute; left: -2.15rem; top: 0.45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); border: 3px solid var(--white); box-shadow: 0 0 0 2px var(--teal); }
+    .tl-date { font-size: 0.82rem; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.2rem; }
+    .tl-title { font-size: 1.02rem; font-weight: 700; color: var(--navy); margin-bottom: 0.1rem; }
+    .tl-org { font-size: 0.9rem; color: var(--teal); font-weight: 600; margin-bottom: 0.4rem; }
+    .tl-body { font-size: 0.88rem; color: #555; }
+    .tl-body strong { color: var(--navy); }
+
+    .teach-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+    .teach-card { background: var(--white); border-radius: 6px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.07); border-top: 4px solid var(--teal); }
+    .teach-card .tc-icon { font-size: 1.6rem; margin-bottom: 0.6rem; }
+    .teach-card h4 { color: var(--navy); font-size: 1rem; margin-bottom: 0.5rem; }
+    .teach-card p { font-size: 0.88rem; color: #555; }
+
+    .research-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+    @media (max-width: 800px) { .research-grid { grid-template-columns: 1fr; } }
+    .research-card { background: var(--white); border-radius: 6px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+    .research-card h4 { color: var(--navy); margin-bottom: 0.6rem; font-size: 1rem; }
+    .research-card .rline { display: inline-block; background: var(--magenta); color: white; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.7rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .research-card ul { padding-left: 1.2rem; font-size: 0.88rem; color: #555; }
+    .research-card ul li { margin-bottom: 0.3rem; }
+    .journal-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+    .j-pill { background: var(--navy); color: white; padding: 0.3rem 0.9rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+
+    .pub-list { margin-top: 1.5rem; }
+    .pub-item { padding: 1.2rem 1.5rem; margin-bottom: 1rem; background: var(--white); border-left: 4px solid var(--teal); border-radius: 0 4px 4px 0; box-shadow: 0 1px 5px rgba(0,0,0,0.05); }
+    .pub-item.forthcoming { border-left-color: var(--gold); }
+    .pub-item.review { border-left-color: #aaa; }
+    .pub-status { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.15rem 0.6rem; border-radius: 10px; margin-bottom: 0.5rem; }
+    .pub-status.published { background: #e0f4ea; color: #1a7a3e; }
+    .pub-status.forthcoming { background: #fff3dc; color: #8a5a00; }
+    .pub-status.review { background: #f0f0f0; color: #666; }
+    .pub-ref { font-size: 0.9rem; color: #333; line-height: 1.6; }
+
+    /* Dissertation MSTM Deep-Dive */
+    .diss-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: start; margin-top: 1.5rem; }
+    @media (max-width: 720px) { .diss-grid { grid-template-columns: 1fr; } }
+    .diss-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .stat-box { background: var(--navy); color: var(--white); padding: 1.25rem; border-radius: 6px; text-align: center; }
+    .stat-box .num { font-size: 2rem; font-weight: 800; color: var(--gold); display: block; }
+    .stat-box .lbl { font-size: 0.8rem; opacity: 0.85; }
+    .framework-box { background: linear-gradient(135deg, var(--navy), #1A0F2B); color: white; padding: 2rem; border-radius: 8px; text-align: center; }
+    .framework-box .fw-title { font-size: 1.3rem; font-weight: 800; color: var(--gold); letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+    .framework-box .fw-sub { font-size: 0.8rem; opacity: 0.75; margin-bottom: 1.5rem; }
+    .mstm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .mstm-cell { background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.20); padding: 0.75rem; border-radius: 4px; }
+    .mstm-cell .letter { font-size: 1.4rem; font-weight: 800; color: var(--gold); display: block; }
+    .mstm-cell .word { font-size: 0.78rem; opacity: 0.85; }
+    .phase-flow { display: flex; align-items: stretch; gap: 0; margin-top: 1.5rem; flex-wrap: wrap; }
+    .phase-item { flex: 1; min-width: 100px; background: var(--navy); color: white; padding: 1rem 0.75rem; text-align: center; position: relative; font-size: 0.8rem; }
+    .phase-item:not(:last-child)::after { content: '▶'; position: absolute; right: -12px; top: 50%; transform: translateY(-50%); color: var(--gold); font-size: 1rem; z-index: 2; }
+    .phase-item .phase-num { display: block; font-size: 0.65rem; color: var(--gold); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.3rem; }
+    .phase-item .phase-name { display: block; font-weight: 700; font-size: 0.82rem; margin-bottom: 0.25rem; }
+    .phase-item .phase-desc { font-size: 0.72rem; opacity: 0.85; line-height: 1.4; }
+    .phase-item.phase-end { background: var(--magenta); }
+    @media (max-width: 640px) { .phase-flow { flex-direction: column; } .phase-item:not(:last-child)::after { content: '▼'; right: auto; left: 50%; bottom: -12px; top: auto; transform: translateX(-50%); } }
+    .relevance-box { background: var(--magenta); color: white; border-radius: 8px; padding: 1.5rem; margin-top: 2rem; }
+    .relevance-box h4 { color: white; margin-bottom: 0.5rem; }
+    .relevance-box p { font-size: 0.9rem; opacity: 0.95; }
+
+    #kontakt { background: var(--navy); color: var(--white); }
+    #kontakt h2.section-title { color: var(--white); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem; }
+    @media (max-width: 600px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+    .contact-icon { background: var(--gold); color: var(--navy); width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; font-weight: 700; }
+    .contact-item a { color: var(--gold); text-decoration: none; }
+    .contact-item a:hover { text-decoration: underline; }
+    .contact-item p { font-size: 0.9rem; opacity: 0.85; }
+    footer { background: #1A0F2B; color: rgba(255,255,255,0.5); text-align: center; padding: 1.5rem; font-size: 0.82rem; }
+    footer a { color: var(--gold); text-decoration: none; }
+    blockquote.intro { border-left: 4px solid var(--gold); padding: 1rem 1.5rem; margin: 1.5rem 0; background: var(--white); font-style: italic; font-size: 1.05rem; color: var(--navy); border-radius: 0 4px 4px 0; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Dr. <span>Christian Neusser</span></div>
+  <div class="hamburger" id="ham" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  <div class="nav-menu" id="navMenu">
+    <a href="#profil"        onclick="closeMenu()">Profil</a>
+    <a href="#anforderungen" onclick="closeMenu()">Anforderungsprofil</a>
+    <a href="#lebenslauf"    onclick="closeMenu()">Lebenslauf</a>
+    <a href="#lehre"         onclick="closeMenu()">Lehrkonzept</a>
+    <a href="#forschung"     onclick="closeMenu()">Forschungsagenda</a>
+    <a href="#luecken"       onclick="closeMenu()">Offene Punkte</a>
+    <a href="#publikationen" onclick="closeMenu()">Publikationen</a>
+    <a href="#dissertation"  onclick="closeMenu()">Dissertation MSTM</a>
+    <a href="#kontakt"       onclick="closeMenu()">Kontakt</a>
+  </div>
+</nav>
+
+<main>
+
+<section id="hero">
+  <div class="container">
+    <div class="subtitle">Professur für Strategieentwicklung und Nachhaltigkeit</div>
+    <h1>Dr. Christian Neusser</h1>
+    <div class="tagline">
+      DBA · MBA · MSc · Dipl.-Betriebswirt (FH). Bewerbung auf die Professur für Strategieentwicklung und
+      Nachhaltigkeit (m/w/d) an der Steinbeis Hochschule in Kooperation mit der SBA | Management School,
+      Beschäftigungsort Gaggenau. Referenznummer SH-2026-04.
+    </div>
+    <div class="hero-badges">
+      <span class="badge gold">DBA Straight Pass, Januar 2026</span>
+      <span class="badge">22 Jahre berufsintegrierte Lehre</span>
+      <span class="badge">25+ Jahre C-Level</span>
+      <span class="badge magenta">Wärmewende: 5 Werke, 5 Länder</span>
+      <span class="badge">18 SWS belastbar</span>
+    </div>
+    <a class="cta-btn" href="#anforderungen">Passung zum Anforderungsprofil</a>
+  </div>
+</section>
+
+<section id="profil">
+  <div class="container">
+    <h2 class="section-title">Profil</h2>
+    <div class="section-bar"></div>
+    <blockquote class="intro">
+      Als Chief Restructuring Officer der Groupe Atlantic habe ich 2024 und 2025 fünf Werke in fünf Ländern neu
+      ausgerichtet. Gebaut werden dort Wärmepumpen sowie Kalt- und Wärmespeicher, also die Hardware der Wärmewende.
+      Die Frage war nie, ob Dekarbonisierung ein richtiges Ziel ist. Die Frage war, welches Werk welche Produktlinie
+      bekommt, was der Umbau kostet und welche Belegschaft ihn trägt.
+    </blockquote>
+    <div class="profile-grid">
+      <div class="profile-card">
+        <div class="icon">◆</div>
+        <h4>Wissenschaft</h4>
+        <p>DBA der Henley Business School, University of Reading, Straight Pass im Januar 2026. Theoretischer Rahmen
+        der Dissertation ist die Organisationsökologie, also Anpassungs- und Überlebensfähigkeit von Organisationen
+        über lange Zeiträume. Habilitationsanbindung an der Universität Siegen. Publikation im Journal of Family
+        Business Strategy, Buchkapitel im Elgar Companion zu Family Business und den UN Sustainable Development
+        Goals.</p>
+      </div>
+      <div class="profile-card">
+        <div class="icon">◆</div>
+        <h4>Strategie in der Praxis</h4>
+        <p>Über 25 Jahre auf C-Level, über 40 Mandate. Target Operating Model bei DB Regio, Neuausrichtung der
+        Wärmetechnik-Werke bei Groupe Atlantic, Strategieprozess mit Vorstand und Kuratorium bei der
+        Stiftungsfamilie BSW und EWH, zwölf Jahre kaufmännischer Geschäftsführer der FATH Group. Seit 2010
+        Alleingeschäftsführer der Phalanx GmbH.</p>
+      </div>
+      <div class="profile-card">
+        <div class="icon">◆</div>
+        <h4>Lehre für Berufstätige</h4>
+        <p>Seit Oktober 2004 ununterbrochen in der Lehre, durchgehend im dualen und berufsbegleitenden Format:
+        DHBW Stuttgart, DHBW CAS Heilbronn, Henley Business School auf Englisch, IU Internationale Hochschule
+        vollständig online, Gastlehre in Siegen und Witten/Herdecke. Dazu über 100 Seminare als Trainer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="anforderungen">
+  <div class="container">
+    <h2 class="section-title">Anforderungsprofil: Passung im Überblick</h2>
+    <div class="section-bar"></div>
+    <p style="font-size:0.95rem; color:#555;">Die Tabelle folgt der Ausschreibung SH-2026-04 Zeile für Zeile.
+    Offene Punkte sind als solche gekennzeichnet und weiter unten ausführlich behandelt.</p>
+    <table class="criteria-table">
+      <tr><th style="width:30%;">Kriterium</th><th style="width:8%;">Typ</th><th style="width:47%;">Beleg</th><th style="width:15%;">Status</th></tr>
+      <tr>
+        <td>Hochschulstudium der Wirtschafts-, Politik- oder Sozialwissenschaften</td>
+        <td><span class="type muss">Muss</span></td>
+        <td>Diplom-Betriebswirt (FH), Georg-Simon-Ohm Fachhochschule Nürnberg, 2005. Executive MBA und MSc der
+        Henley Business School.</td>
+        <td class="status-full">erfüllt</td>
+      </tr>
+      <tr>
+        <td>Promotion zum Thema Nachhaltigkeit mit Bezug zum Klimawandel</td>
+        <td><span class="type muss">Muss</span></td>
+        <td>DBA, Straight Pass, zu externer Nachfolge-Governance in Familienunternehmen. Theoretischer Rahmen
+        Organisationsökologie und Resilienz. Publikationen mit ausdrücklichem Nachhaltigkeitsbezug, darunter das
+        Kapitel im Elgar Companion zu den UN SDGs. Klimabezug kommt aus der Praxis, nicht aus der Dissertation.</td>
+        <td class="status-part">offen benannt</td>
+      </tr>
+      <tr>
+        <td>Forschung und Lehre in nachhaltiger Strategieentwicklung, nachhaltigem Leadership, nachhaltiger
+        Unternehmensführung und Innovation</td>
+        <td><span class="type muss">Muss</span></td>
+        <td>Strategie und Leadership durchgängig in Lehre und Praxis. Innovation über drei laufende Manuskripte.
+        Nachhaltigkeit bislang unter dem Begriff Resilienz geführt, in Forschungslinie A und B ausgebaut.</td>
+        <td class="status-part">überwiegend</td>
+      </tr>
+      <tr>
+        <td>Fundierte Kenntnisse in Unternehmensführung und -beratung</td>
+        <td><span class="type muss">Muss</span></td>
+        <td>Über 25 Jahre C-Level, über 40 Mandate, eigene Beratungs- und Beteiligungsgesellschaft seit 2010,
+        Personalverantwortung bis 1.500 Mitarbeitende.</td>
+        <td class="status-full">weit erfüllt</td>
+      </tr>
+      <tr>
+        <td>Mitgestaltung und Mitwirkung bei internationalen Organisationen und Konferenzen</td>
+        <td><span class="type muss">Muss</span></td>
+        <td>EURAM 2026 als Track-Chair und Mitorganisator, NCSB 2026 als Mitorganisator, Academy of Management
+        2024 bis 2026, ACERE Sydney 2026, Gutachter für vier Zeitschriften, über 30 internationale
+        Konferenzbeiträge seit 2021.</td>
+        <td class="status-full">erfüllt</td>
+      </tr>
+      <tr>
+        <td>Erfahrungen in der internationalen Klimapolitik sowie internationalen Beziehungen</td>
+        <td><span class="type muss">Muss</span></td>
+        <td>Keine Erfahrung in klimapolitischen Verhandlungsprozessen. Dafür die Anwendungsseite: Führung in acht
+        Ländern, fünf Jahre Studium und Lehre in Reading, und die unmittelbare Erfahrung, wie europäische
+        Klimaregulierung Produktportfolios und Standorte verschiebt.</td>
+        <td class="status-part">offen benannt</td>
+      </tr>
+      <tr>
+        <td>Mitwirkung bei Entwicklung, Evaluierung und Akkreditierung von Studiengängen</td>
+        <td><span class="type soll">Soll</span></td>
+        <td>Modulentwicklung an DHBW und DHBW CAS, laufende Evaluationszyklen. Konkretes Angebot: Überführung des
+        Zertifikatslehrgangs Sustainability Manager in eine akademische Vertiefung.</td>
+        <td class="status-part">teilweise</td>
+      </tr>
+      <tr>
+        <td>Didaktik und Methodik von Präsenz- und Onlinelehre</td>
+        <td><span class="type muss">Muss</span></td>
+        <td>22 Jahre Präsenzlehre, seit 2023 Blended Learning an der Henley Business School, seit Januar 2026
+        vollständig online an der IU. TOPSIM-Planspiel, Miro, Mentimeter, Moodle, ILIAS, Blackboard.</td>
+        <td class="status-full">erfüllt</td>
+      </tr>
+      <tr>
+        <td>Deutsch und Englisch auf C1</td>
+        <td><span class="type muss">Muss</span></td>
+        <td>Deutsch als Muttersprache. Englisch auf C1 und C2: DBA, MSc und Executive MBA vollständig auf Englisch,
+        laufende englischsprachige Lehre und Promotionsbetreuung.</td>
+        <td class="status-full">erfüllt</td>
+      </tr>
+      <tr>
+        <td>Mindestens dreijährige berufliche Tätigkeit nach Abschluss der Promotion</td>
+        <td><span class="type muss">Muss</span></td>
+        <td>DBA verliehen im Januar 2026. Die Tätigkeit auf Geschäftsführungsebene läuft seit 2005 durchgehend und
+        wurde durch das Promotionsstudium nicht unterbrochen. § 35 HSG LSA verlangt drei Jahre außerhalb des
+        Hochschulbereichs; das ist mit über 20 Jahren weit erfüllt.</td>
+        <td class="status-part">offen benannt</td>
+      </tr>
+      <tr>
+        <td>18 Semesterwochenstunden Lehrdeputat</td>
+        <td><span class="type muss">Aufgabe</span></td>
+        <td>Lehrvolumen dieser Größenordnung leiste ich seit Jahren parallel zur Geschäftsführung, über sechs
+        Hochschulen und über 100 mehrtägige Seminare.</td>
+        <td class="status-full">erfüllt</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<section id="lebenslauf">
+  <div class="container">
+    <h2 class="section-title">Lebenslauf</h2>
+    <div class="section-bar"></div>
+
+    <h3 style="margin-bottom:1rem;">Akademische Qualifikationen</h3>
+    <div class="acad-grid">
+      <div class="acad-card">
+        <div class="years">04/2021 bis 01/2026</div>
+        <div class="degree">Doctor of Business Administration (DBA)</div>
+        <div class="inst">Henley Business School, University of Reading</div>
+        <div class="note">Straight Pass, verliehen am 9. Januar 2026. Dissertation zur externen Nachfolge in
+        deutschen Familienunternehmen, Entwicklung des MSTM-Frameworks. Betreuer Prof. Dr. Maksim Belitski.</div>
+      </div>
+      <div class="acad-card">
+        <div class="years">seit 2026</div>
+        <div class="degree">Kumulative Habilitation</div>
+        <div class="inst">Universität Siegen, Lehrstuhl FBEO, Prof. Sascha Kraus</div>
+        <div class="note">Wissenschaftlicher Mitarbeiter mit 50 Prozent, Habilitationsanbindung zu Governance,
+        Nachfolge und Resilienz.</div>
+      </div>
+      <div class="acad-card">
+        <div class="years">10/2018 bis 04/2021</div>
+        <div class="degree">MSc Business Management Research, Merit</div>
+        <div class="inst">Henley Business School, University of Reading</div>
+        <div class="note">Vollständig englischsprachig, methodischer Schwerpunkt qualitative Forschung.</div>
+      </div>
+      <div class="acad-card">
+        <div class="years">04/2014 bis 09/2017</div>
+        <div class="degree">Executive MBA, Merit</div>
+        <div class="inst">Henley Business School, University of Reading</div>
+        <div class="note">Leadership and General Management.</div>
+      </div>
+      <div class="acad-card">
+        <div class="years">10/2001 bis 06/2005</div>
+        <div class="degree">Diplom-Betriebswirt (FH)</div>
+        <div class="inst">Georg-Simon-Ohm Fachhochschule Nürnberg</div>
+        <div class="note">Rechnungswesen, Controlling, Steuern. Diplomarbeit bei der Pfleiderer AG zur Umstellung
+        von US-GAAP auf IFRS.</div>
+      </div>
+      <div class="acad-card">
+        <div class="years">09/1998 bis 07/2000</div>
+        <div class="degree">Bankkaufmann</div>
+        <div class="inst">Stadt- und Kreissparkasse Erlangen</div>
+        <div class="note">Abschluss mit 1,9.</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:3rem; margin-bottom:1.5rem;">Führungspraxis: Auswahl mit Bezug zur Denomination</h3>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">seit 05/2010</div>
+        <div class="tl-title">Alleingeschäftsführer</div>
+        <div class="tl-org">Phalanx GmbH, Nürnberg</div>
+        <div class="tl-body">Beratung im Mittelstand zu Transformation, Strategie, Digitalisierung, Nachfolge und
+        Restrukturierung. Seit 2017 zusätzlich Beteiligungsgesellschaft mit <strong>13
+        Minderheitsbeteiligungen</strong>.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">11/2024 bis 08/2025</div>
+        <div class="tl-title">Chief Restructuring Officer und Managing Director HVAC</div>
+        <div class="tl-org">Groupe Atlantic S.A., Paris, 2,8 Mrd. Euro, 13.000 Mitarbeitende</div>
+        <div class="tl-body">Neuausrichtung von <strong>fünf Werken in fünf Ländern</strong> entlang der
+        Nachfrageverschiebung zu Wärmepumpen sowie Kalt- und Wärmespeichern. Konzernweites PMO, Einsparungen über
+        <strong>10 Mio. Euro pro Jahr</strong>, Budget 100 Mio. Euro, Führung von 1.500 Mitarbeitenden.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">07/2019 bis 04/2020</div>
+        <div class="tl-title">Projektleiter Konzernstrategie Bus</div>
+        <div class="tl-org">DB Regio AG, Frankfurt, 8,7 Mrd. Euro, 35.600 Mitarbeitende</div>
+        <div class="tl-body">Programmmodul Starke Organisation, <strong>Target Operating Model</strong>,
+        Verbundprozesslandschaft, Standardprozessmodell, neues Organisations- und Führungsmodell, PMO und Project
+        Governance.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">08/2022 bis 07/2023</div>
+        <div class="tl-title">Transformationsmanager</div>
+        <div class="tl-org">Stiftungsfamilie BSW und EWH, Frankfurt, Non-Profit, 500 Mitarbeitende</div>
+        <div class="tl-body"><strong>Strategieprozess mit Vorstand und Kuratorium</strong>, Zusammenführung mehrerer
+        Stiftungen, Aufbau des PMO. Sozialwirtschaftlicher Kontext mit Gremien- und Ehrenamtsstrukturen.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">01/2024 bis 12/2024</div>
+        <div class="tl-title">Chief Restructuring Officer</div>
+        <div class="tl-org">Oerlikon AG, Pfäffikon, 1,5 Mrd. Euro, 23.000 Mitarbeitende</div>
+        <div class="tl-body">Reorganisation, Schließung von fünf deutschen Produktionsstandorten, Neuordnung der
+        Passivseite, Verhandlungen mit Banken, Gläubigern und Betriebsrat.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">08/2023 bis 04/2024</div>
+        <div class="tl-title">Chief Restructuring Officer</div>
+        <div class="tl-org">V. Fraas GmbH, Helmbrechts, Textil, 80 Mio. Euro, 400 Mitarbeitende</div>
+        <div class="tl-body">Fortführungsprognose IDW S11, Sanierungsgutachten <strong>IDW S6</strong>, Neuschnitt
+        der Organisation, sozialverträgliche Schließung der deutschen Produktion, Sanierungstarifvertrag.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">10/2020 bis 09/2022</div>
+        <div class="tl-title">Geschäftsführer und Chief Restructuring Officer</div>
+        <div class="tl-org">Küchenquelle und Home Furniture Group, 120 Mio. Euro, 300 Mitarbeitende</div>
+        <div class="tl-body">Vollständige <strong>Digital-Transformation</strong> des Direktvertriebs, Teilverkauf,
+        Sparprogramm über 46 Mio. Euro, Sanierungstarifverträge, Power-BI-Reporting.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">05/2005 bis 12/2016</div>
+        <div class="tl-title">Kaufmännischer Geschäftsführer (CFO)</div>
+        <div class="tl-org">FATH Group, Spalt, Orlando, Budapest, Shanghai, familiengeführter Maschinenbau</div>
+        <div class="tl-body">Aufbau der Konzernstrukturen, <strong>Strategie zum Systemlieferanten</strong>,
+        internationale Standorte, SAP-Einführung, Lean, IFRS-Konsolidierung. Insolvenz abgewendet, Rekapitalisierung
+        über 7 Mio. Euro. Zwölf Jahre in der Geschäftsführung.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2002 bis 2013</div>
+        <div class="tl-title">KPMG Transaction Services, Carve-outs bei Siemens und Honeywell</div>
+        <div class="tl-org">KPMG AG Frankfurt; Siemens über Roland Berger; Honeywell über Bain</div>
+        <div class="tl-body">Financial Due Diligence und Transaktionen bis 1,6 Mrd. Euro; PMO-Aufbau,
+        Carve-out-Regeln, Verlagerung eines Shared-Service-Centers von Indien nach Polen.</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:3rem; margin-bottom:1rem;">Lehr- und Trainertätigkeit, über 22 Jahre ununterbrochen</h3>
+    <div class="teach-grid">
+      <div class="teach-card"><div class="tc-icon">◆</div><h4>DHBW Stuttgart, seit 10/2004</h4>
+        <p>Bachelor Wirtschaftsingenieurwesen: Finanz- und Rechnungswesen, Kostenrechnung, Controlling,
+        Unternehmensführung, Verhandlungsführung, TOPSIM-Planspiel. Duales Format mit Praxisphasen.</p></div>
+      <div class="teach-card"><div class="tc-icon">◆</div><h4>DHBW CAS Heilbronn, seit 04/2019</h4>
+        <p>Master Technik-Management: Wertorientierte Unternehmensführung, berufsbegleitendes Format.</p></div>
+      <div class="teach-card"><div class="tc-icon">◆</div><h4>Henley Business School, seit 04/2023</h4>
+        <p>Corporate Finance, Leadership and Change, Succession Studies, Betreuung von DBA-Kandidatinnen und
+        -Kandidaten. Vollständig auf Englisch, Blended Learning.</p></div>
+      <div class="teach-card"><div class="tc-icon">◆</div><h4>IU Internationale Hochschule, seit 01/2026</h4>
+        <p>Bachelor, vollständig online: Buchführung, Unternehmensbewertung, Personal- und Unternehmensführung.</p></div>
+      <div class="teach-card"><div class="tc-icon">◆</div><h4>Siegen und Witten/Herdecke, seit 2025</h4>
+        <p>Gastlehre zu Unternehmensnachfolge in Familienunternehmen und zur Organisationsökologie.</p></div>
+      <div class="teach-card"><div class="tc-icon">◆</div><h4>Ottmann &amp; Partner, seit 06/2010</h4>
+        <p>Über 100 Seminare, mehr als 1.000 zertifizierte Teilnehmende nach GPM/IPMA, PMI und IAPM.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="lehre">
+  <div class="container">
+    <h2 class="section-title">Lehrkonzept für die SBA</h2>
+    <div class="section-bar"></div>
+    <blockquote class="intro">
+      Die Studierenden der SBA sind keine Berufsanfänger. Wer vormittags eine Entscheidung getroffen hat,
+      widerspricht nachmittags einem Modell, das nicht trägt. Das ist anstrengend und die beste Qualitätssicherung,
+      die ich kenne.
+    </blockquote>
+    <table class="criteria-table">
+      <tr><th style="width:32%;">Modul</th><th style="width:24%;">Verortung</th><th style="width:44%;">Inhalte und Lernziele</th></tr>
+      <tr><td>Grundlagen Strategisches Management</td><td>B.A. Management, Pflicht</td>
+        <td>Strategieprozess, Branchen- und Ressourcenanalyse, Geschäftsmodelle, Wettbewerbsstrategie.</td></tr>
+      <tr><td>Nachhaltige Strategieentwicklung</td><td>B.A. Management</td>
+        <td>Wesentlichkeitsanalyse, Szenarien, Transformationspfade, CO2-Bepreisung als Kalkulationsgröße,
+        Zielkonflikte zwischen Kosten, Kapital und Legitimation.</td></tr>
+      <tr><td>Nachhaltiges Leadership und Change</td><td>B.A. und M.A.</td>
+        <td>Führung ohne Weisungsbefugnis, Legitimation von Veränderung, Sozialpartnerschaft, Ethik in
+        Zielkonflikten. Analyseraster ist das MSTM-Framework.</td></tr>
+      <tr><td>Nachhaltige Unternehmensführung und Governance</td><td>M.A. Business Development</td>
+        <td>Aufsichts- und Beiratsstrukturen, Anreizsysteme, CSRD und ESRS als Steuerungsproblem,
+        Lieferkettensorgfalt, Greenwashing-Risiken.</td></tr>
+      <tr><td>Innovation und Geschäftsmodelle in der Dekarbonisierung</td><td>M.A., Wahl</td>
+        <td>Geschäftsmodellinnovation unter Regulierung, Elektrifizierung und Wärmewende, Kreislaufwirtschaft.
+        Eigene Fälle aus Groupe Atlantic.</td></tr>
+      <tr><td>Strategy and Sustainability in International Business</td><td>M.A., Wahl, englischsprachig</td>
+        <td>Regulierungsunterschiede, Standortentscheidungen, Carbon Leakage, Lieferketten.</td></tr>
+      <tr><td>Nachhaltiges Wirtschaften in Gesundheit und Sozialwesen</td><td>B.A. Management, B.A. Soziale Arbeit</td>
+        <td>Ressourcensteuerung in Non-Profit- und Gremienstrukturen, Wirkungsmessung, Finanzierung sozialer
+        Leistungen. Grundlage ist das Mandat bei der Stiftungsfamilie BSW und EWH.</td></tr>
+      <tr><td>Projektbegleitung im Projekt-Kompetenz-Studium</td><td>B.A. und M.A.</td>
+        <td>Fachliche Begleitung der Transferprojekte, Zwischenkolloquien, Betreuung von Abschlussarbeiten,
+        mündliche Prüfungen.</td></tr>
+    </table>
+    <div class="teach-grid" style="margin-top:2rem;">
+      <div class="teach-card"><div class="tc-icon">◆</div><h4>Eigene Fälle statt Lehrbuchfälle</h4>
+        <p>Anonymisierte Lehrfälle aus Groupe Atlantic, DB Regio, der Stiftungsfamilie BSW und EWH, V. Fraas und
+        FATH. Alle selbst verantwortet, alle mit Lernzielen, Datenanhang und Diskussionsleitfaden.</p></div>
+      <div class="teach-card"><div class="tc-icon">◆</div><h4>Planspiel und Verhandlung</h4>
+        <p>TOPSIM seit über fünfzehn Jahren an der DHBW. Eigene Verhandlungssimulationen zu Investitionsfreigabe,
+        Transformationsfinanzierung und Sanierungstarifvertrag, gestützt auf Harvard Law School und Scotwork.</p></div>
+      <div class="teach-card"><div class="tc-icon">◆</div><h4>Online und Präsenz als ein Konzept</h4>
+        <p>Theorie in kurze Videos vorlagern, die synchrone Zeit für Fallarbeit und Peer-Feedback nutzen.
+        Breakout-Räume mit Ergebnispflicht, Mentimeter für Mikro-Feedback, Miro für kollaborative Fallarbeit.</p></div>
+      <div class="teach-card"><div class="tc-icon">◆</div><h4>Generative KI als Lerngegenstand</h4>
+        <p>Studierende erzeugen mit KI eine Erstanalyse, prüfen deren Annahmen gegen die Datenlage ihres
+        Unternehmens und dokumentieren, wo das Modell danebenlag.</p></div>
+    </div>
+    <div class="relevance-box" style="background:var(--teal);">
+      <h4>Konkretes Angebot zur Studiengangsentwicklung</h4>
+      <p>Nachhaltigkeit bildet die SBA heute im Zertifikatslehrgang Sustainability Manager ab, akademisch ist das
+      Feld noch nicht besetzt. Mein Vorschlag in drei Schritten: die Lehrgangsinhalte auf ECTS-fähige Module mit
+      Learning Outcomes, Prüfungsformen und Workload umstellen; daraus eine Vertiefung Sustainable Business
+      Development im M.A. Business Development formen, die zu den bestehenden vier Schwerpunkten passt und
+      Anrechnungswege aus der Weiterbildung öffnet; das Ganze durch die Programmakkreditierung führen.</p>
+    </div>
+  </div>
+</section>
+
+<section id="forschung">
+  <div class="container">
+    <h2 class="section-title">Forschungsagenda: drei Linien</h2>
+    <div class="section-bar"></div>
+    <div class="research-grid">
+      <div class="research-card">
+        <span class="rline">Linie A</span>
+        <h4>Nachhaltige Strategieentwicklung im Mittelstand</h4>
+        <ul>
+          <li>Wie werden Klimaanforderungen zu Investitions-, Portfolio- und Standortentscheidungen?</li>
+          <li>Welche Konfigurationen führen zu tragfähigen Transformationspfaden?</li>
+          <li>Design: acht bis zwölf Fallstudien nach Gioia, ergänzt um QCA.</li>
+          <li>Ziel: Business Strategy and the Environment, Long Range Planning, Journal of Cleaner Production.</li>
+        </ul>
+      </div>
+      <div class="research-card">
+        <span class="rline">Linie B</span>
+        <h4>Mandat und Legitimation in der Nachhaltigkeitstransformation</h4>
+        <ul>
+          <li>Welche Governance-Konfigurationen verschaffen Nachhaltigkeitsverantwortlichen ein wirksames
+          Mandat?</li>
+          <li>Direkte Übertragung des MSTM-Frameworks auf ein neues Feld.</li>
+          <li>Design: qualitativer Längsschnitt mit 15 bis 20 Unternehmen, danach Survey mit PLS-SEM.</li>
+          <li>Ziel: Organization and Environment, Journal of Business Ethics, Family Business Review.</li>
+        </ul>
+      </div>
+      <div class="research-card">
+        <span class="rline">Linie C</span>
+        <h4>Resilienz als Nachhaltigkeitsdimension</h4>
+        <ul>
+          <li>Wie lässt sich Anpassungsfähigkeit über Generationen und Krisen hinweg modellieren?</li>
+          <li>Fortsetzung des laufenden Strangs mit Anschluss an das SDG-Kapitel bei Edward Elgar.</li>
+          <li>Design: Theoriebildung auf vorhandenem Fallmaterial, international vergleichende Studie mit Reading
+          und Siegen.</li>
+          <li>Ziel: Journal of Family Business Strategy, Entrepreneurship Theory and Practice, Journal of
+          Management Studies.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="relevance-box" style="background:var(--teal); margin-top:2rem;">
+      <h4>Der Forschungsvorteil des Projekt-Kompetenz-Studiums</h4>
+      <p>Jede Kohorte bringt Zugang zu realen Unternehmen, realen Daten und realen Entscheidungen mit, und die SBA
+      hat nach eigener Angabe über 10.000 solcher Projekte begleitet. Aus den Transferprojekten lässt sich,
+      freiwillig, anonymisiert und datenschutzkonform, ein systematisches Fallportfolio zur
+      Nachhaltigkeitstransformation aufbauen. Das erzeugt in wenigen Jahren einen Datenbestand, für den andere
+      Institute Anträge schreiben müssen.</p>
+    </div>
+
+    <h3 style="margin-top:2rem; margin-bottom:0.75rem;">Drittmittel: Fahrplan statt Behauptung</h3>
+    <p style="font-size:0.92rem; color:#555;">Eigenständig als Principal Investigator eingeworbene akademische
+    Drittmittel liegen nicht vor. Antragsverfahren sind aus der Unternehmensseite bekannt, mehrfach ZIM und zweimal
+    Horizon Europe. Der Einstieg erfolgt bewusst niedrigschwellig.</p>
+    <div class="journal-pills">
+      <span class="j-pill">DBU, 80 bis 200 T€, 2027</span>
+      <span class="j-pill">ZIM, 200 bis 400 T€, 2027 bis 2029</span>
+      <span class="j-pill">BMBF, 200 bis 350 T€, ab 2028</span>
+      <span class="j-pill">Stiftung Familienunternehmen und EQUA</span>
+      <span class="j-pill">Horizon Europe Cluster 5, ab 2029</span>
+    </div>
+  </div>
+</section>
+
+<section id="publikationen">
+  <div class="container">
+    <h2 class="section-title">Publikationen</h2>
+    <div class="section-bar"></div>
+    <div class="pub-list">
+      <div class="pub-item">
+        <span class="pub-status published">Erschienen</span>
+        <div class="pub-ref">Neusser, C. (2025). Ecological succession as a model for family business transitions:
+        Integrating organizational ecology with succession-based governance in multigenerational enterprises.
+        <em>Journal of Family Business Strategy</em>. doi:10.1016/j.jfbs.2025.100698, open access.</div>
+      </div>
+      <div class="pub-item">
+        <span class="pub-status published">Erschienen</span>
+        <div class="pub-ref">Neusser, C. (2018). <em>Critical Success Factors in the Transition of German
+        Family-owned Manufacturing SME Companies to External Management</em>. Hamburg: Verlag Dr. Kovač.</div>
+      </div>
+      <div class="pub-item">
+        <span class="pub-status published">Erschienen</span>
+        <div class="pub-ref">Brem, A., Kreusel, N., &amp; Neusser, C. (2008). Performance measurement in SMEs.
+        <em>International Journal of Globalisation and Small Business, 2</em>(4), 411 bis 427.</div>
+      </div>
+      <div class="pub-item forthcoming">
+        <span class="pub-status forthcoming">Forthcoming</span>
+        <div class="pub-ref">Neusser, C., &amp; Belitski, M. (2026). Ecological Models in Family Business
+        Succession: A Framework for Sustainable Innovation and Resilience. In T. Clauss, A. Calabrò &amp; A. Heider
+        (Hrsg.), <em>Elgar Companion to Family Business and the United Nations Sustainable Development Goals</em>.
+        Cheltenham: Edward Elgar.</div>
+      </div>
+      <div class="pub-item forthcoming">
+        <span class="pub-status forthcoming">Forthcoming</span>
+        <div class="pub-ref">Neusser, C., &amp; Weller, M. (2026). Reframing Innovation: How Female Successors
+        Redefine Risk, Time, and Impact in Family SMEs. <em>ZfKE, Zeitschrift für KMU und Entrepreneurship</em>.</div>
+      </div>
+      <div class="pub-item review">
+        <span class="pub-status review">Under Review</span>
+        <div class="pub-ref">Neusser, C. (2026). Inward Theorizing Ecological Resilience and Evolutionary Dynamics
+        in Family Business Succession. <em>Journal of Family Business Strategy</em>.</div>
+      </div>
+      <div class="pub-item review">
+        <span class="pub-status review">Under Review</span>
+        <div class="pub-ref">Neusser, C., &amp; Belitski, M. (2026). Navigating Family Business Succession:
+        Balancing Tradition and Change. <em>Family Business Review</em>.</div>
+      </div>
+      <div class="pub-item review">
+        <span class="pub-status review">Under Review</span>
+        <div class="pub-ref">Neusser, C., Vershinina, N., Mismetti, M., &amp; De Massis, A. (2026). Innovation
+        Pathways in Family Firms: Governance, Succession, and Crisis Adaptation. <em>Small Business
+        Economics</em>.</div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem; color:#555; margin-top:1rem;">Dazu zwei weitere Manuskripte im
+    Begutachtungsverfahren und acht Arbeiten in Vorbereitung mit Ziel-Zeitschriften von ABS 2 bis ABS 4. Die
+    vollständige Publikationsliste liegt der Bewerbung bei.</p>
+  </div>
+</section>
+
+<section id="dissertation">
+  <div class="container">
+    <h2 class="section-title">Dissertation und MSTM-Framework</h2>
+    <div class="section-bar"></div>
+    <blockquote class="intro">
+      Neusser, C. (2026). Navigating external succession in German Mittelstand family-owned manufacturing companies:
+      a multi-perspective study on leadership transition, governance, and socioemotional wealth. DBA thesis,
+      University of Reading. doi:10.48683/1926.00129787. Ergebnis: Straight Pass.
+    </blockquote>
+    <div class="diss-grid">
+      <div>
+        <h3>Design und Methode</h3>
+        <p style="font-size:0.92rem; color:#555;">Longitudinale Mehr-Fall-Studie in deutschen Familien-KMU der
+        Fertigungsindustrie. 102 Interviews mit Eigentümern, externen Managern und Beiratsmitgliedern aus 42
+        Unternehmen, acht Fokus-Fallstudien, 34 Validierungsfälle. Auswertung nach der Gioia-Methodik von
+        First-Order-Konzepten über Second-Order-Themen zu aggregierten Dimensionen. Vollständige ethische Freigabe
+        der University of Reading.</p>
+        <h3 style="margin-top:1.5rem;">Fünf-Phasen-Modell externer Führungsübernahme</h3>
+        <div class="phase-flow">
+          <div class="phase-item"><span class="phase-num">Phase 1</span><span class="phase-name">Trigger</span><span class="phase-desc">Auslöser</span></div>
+          <div class="phase-item"><span class="phase-num">Phase 2</span><span class="phase-name">Selektion</span><span class="phase-desc">Auswahl und Mandat</span></div>
+          <div class="phase-item"><span class="phase-num">Phase 3</span><span class="phase-name">Onboarding</span><span class="phase-desc">Rollenklärung</span></div>
+          <div class="phase-item"><span class="phase-num">Phase 4</span><span class="phase-name">Legitimation</span><span class="phase-desc">Autorität aufbauen</span></div>
+          <div class="phase-item phase-end"><span class="phase-num">Phase 5</span><span class="phase-name">Renewal oder Exit</span><span class="phase-desc">Fortführung oder Übergabe</span></div>
+        </div>
+        <h3 style="margin-top:1.5rem;">Sechs Propositionen</h3>
+        <ul style="font-size:0.9rem; color:#555; padding-left:1.2rem;">
+          <li>P1: Je klarer die formalen Governance-Mechanismen bei der Übergabe definiert sind, desto geringer die
+          Mandatsambiguität.</li>
+          <li>P2: Strukturelle Klarheit moderiert den Zusammenhang zwischen Vertrauen und Mandatsstabilität
+          positiv.</li>
+          <li>P3: Kompetenzbasiertes Vertrauen entsteht früher als relationales Vertrauen; beide sind notwendig für
+          Mandatserneuerung.</li>
+          <li>P4: Symbolische Legitimationsakte durch die Inhaberfamilie erhöhen die wahrgenommene Autorität
+          signifikant.</li>
+          <li>P5: Akteur-Archetypen moderieren die Wirksamkeit von Governance-Mechanismen phasenspezifisch.</li>
+          <li>P6: Erfolgscluster werden durch Governance-Narrativ-Konfigurationen bestimmt, nicht durch individuelle
+          Kompetenz allein.</li>
+        </ul>
+        <h3 style="margin-top:1.5rem;">16 Akteur-Archetypen und vier Erfolgscluster</h3>
+        <p style="font-size:0.9rem; color:#555;">Vorgänger: Architect, Ghost, Gatekeeper, Refugee. Inhaberfamilie:
+        Anchor, Phantom Owner, Internal Competitor, Narrator. Nachfolger: Integrator, Challenger, Guardian, Misfit.
+        Berater und Beirat: Process Architect, Mediator, Executor, Symbolic Endorser. Erfolgscluster: Legacy
+        Stewards, Strategic Revitalisers, Crisis Intervenors, Hybrid Navigators.</p>
+      </div>
+      <div>
+        <div class="framework-box">
+          <div class="fw-title">MSTM</div>
+          <div class="fw-sub">Neusser (2026), Mechanisms, Structure, Trust, Mandate</div>
+          <div class="mstm-grid">
+            <div class="mstm-cell"><span class="letter">M</span><span class="word">Mechanisms</span></div>
+            <div class="mstm-cell"><span class="letter">S</span><span class="word">Structure</span></div>
+            <div class="mstm-cell"><span class="letter">T</span><span class="word">Trust</span></div>
+            <div class="mstm-cell"><span class="letter">M</span><span class="word">Mandate</span></div>
+          </div>
+        </div>
+        <div class="diss-stats" style="margin-top:1.5rem;">
+          <div class="stat-box"><span class="num">102</span><span class="lbl">Interviews</span></div>
+          <div class="stat-box"><span class="num">42</span><span class="lbl">Unternehmen</span></div>
+          <div class="stat-box"><span class="num">8</span><span class="lbl">Fokus-Fälle</span></div>
+          <div class="stat-box"><span class="num">34</span><span class="lbl">Validierungsfälle</span></div>
+          <div class="stat-box"><span class="num">16</span><span class="lbl">Archetypen</span></div>
+          <div class="stat-box"><span class="num">4</span><span class="lbl">Erfolgscluster</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="relevance-box">
+      <h4>Relevanz für Strategieentwicklung und Nachhaltigkeit</h4>
+      <p>Nachhaltigkeitsverantwortliche und externe Nachfolger teilen ein strukturelles Problem: sie sollen etwas
+      durchsetzen, wofür sie Legitimation erst erarbeiten müssen, gegenüber Eigentümern, Belegschaft und Kunden
+      gleichzeitig, und meist ohne formale Weisungsbefugnis. Genau das beschreibt MSTM. Mechanisms fragt nach den
+      formalen Verfahren, mit denen Klimaziele in Budget-, Investitions- und Vergütungsentscheidungen einfließen.
+      Structure fragt nach den Gremien, in denen darüber tatsächlich entschieden wird. Trust erklärt, warum
+      Nachhaltigkeitsprogramme an fehlender Glaubwürdigkeit scheitern, bevor sie an Zahlen scheitern. Mandate
+      benennt die Machtfrage, um die in den meisten Unternehmen herumgeredet wird. Damit liegt ein empirisch
+      gedeckter Analyserahmen vor, der sich unmittelbar in Lehrmodule und in Forschungslinie B übersetzen
+      lässt.</p>
+    </div>
+  </div>
+</section>
+
+<section id="luecken">
+  <div class="container">
+    <h2 class="section-title">Offene Punkte, offen benannt</h2>
+    <div class="section-bar"></div>
+    <p style="font-size:0.95rem; color:#555;">Drei Anforderungen der Ausschreibung erfülle ich nicht vollständig.
+    Sie hier zu benennen, halte ich für redlicher, als sie in Formulierungen verschwinden zu lassen.</p>
+    <div class="research-grid">
+      <div class="research-card">
+        <h4>Promotionsthema</h4>
+        <ul>
+          <li>Verlangt ist eine Promotion zum Thema Nachhaltigkeit mit Bezug zum Klimawandel.</li>
+          <li>Meine Dissertation trägt diesen Titel nicht. Ihr theoretischer Rahmen, die Organisationsökologie,
+          modelliert Anpassungs- und Überlebensfähigkeit über lange Zeiträume.</li>
+          <li>Belege für den Nachhaltigkeitsbezug: das JFBS-Paper zur ökologischen Sukzession, das Kapitel im Elgar
+          Companion zu den UN SDGs, das Manuskript zu ökologischer Resilienz.</li>
+        </ul>
+      </div>
+      <div class="research-card">
+        <h4>Internationale Klimapolitik</h4>
+        <ul>
+          <li>Erfahrung in klimapolitischen Verhandlungsprozessen habe ich nicht.</li>
+          <li>Was ich mitbringe, ist die Anwendungsseite: die Neuausrichtung von fünf Werken der Wärmetechnik in
+          fünf Ländern unter europäischem Regulierungsdruck.</li>
+          <li>Für Studierende, die in ihren Unternehmen genau damit umgehen, halte ich diese Perspektive für die
+          nützlichere.</li>
+        </ul>
+      </div>
+      <div class="research-card">
+        <h4>Drittmittel</h4>
+        <ul>
+          <li>Eigenständig als Principal Investigator eingeworbene akademische Drittmittel liegen nicht vor.</li>
+          <li>Antragserfahrung aus der Unternehmensseite: mehrfach ZIM, zweimal Horizon Europe.</li>
+          <li>Das Forschungskonzept enthält einen datierten Fahrplan, beginnend mit der Deutschen Bundesstiftung
+          Umwelt im Jahr 2027.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="container">
+    <h2 class="section-title">Kontakt</h2>
+    <div class="section-bar"></div>
+    <div class="contact-grid">
+      <div class="contact-item"><div class="contact-icon">@</div><div><strong style="color:var(--gold);">E-Mail</strong><p><a href="mailto:christian.neusser@me.com">christian.neusser@me.com</a></p></div></div>
+      <div class="contact-item"><div class="contact-icon">T</div><div><strong style="color:var(--gold);">Telefon</strong><p style="color:rgba(255,255,255,0.85);">0151 62 50 08 02</p></div></div>
+      <div class="contact-item"><div class="contact-icon">A</div><div><strong style="color:var(--gold);">Adresse</strong><p style="color:rgba(255,255,255,0.85);">Helene-Lange-Straße 28, 91056 Erlangen</p></div></div>
+      <div class="contact-item"><div class="contact-icon">O</div><div><strong style="color:var(--gold);">ORCID</strong><p><a href="https://orcid.org/0000-0001-6484-1421" target="_blank">0000-0001-6484-1421</a></p></div></div>
+      <div class="contact-item"><div class="contact-icon">W</div><div><strong style="color:var(--gold);">Website</strong><p><a href="https://www.christian-neusser.de" target="_blank">www.christian-neusser.de</a></p></div></div>
+      <div class="contact-item"><div class="contact-icon">✎</div><div><strong style="color:var(--gold);">Stellenausschreibung</strong><p style="color:rgba(255,255,255,0.85);">Professur für Strategieentwicklung und Nachhaltigkeit (m/w/d), Steinbeis Hochschule in Kooperation mit der SBA | Management School, Beschäftigungsort Gaggenau. Referenznummer SH-2026-04, Frist 21.08.2026, Bewerbung an berufungen@steinbeis-hochschule.de</p></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Dr. Christian Neusser, DBA, MBA, MSc &nbsp;·&nbsp; Bewerbung auf die Professur für Strategieentwicklung und Nachhaltigkeit, Steinbeis Hochschule &nbsp;·&nbsp; Referenznummer SH-2026-04 &nbsp;·&nbsp; Frist 21.08.2026</p>
+  <p style="margin-top:0.5rem;">
+    <a href="mailto:christian.neusser@me.com">christian.neusser@me.com</a> &nbsp;·&nbsp;
+    ORCID <a href="https://orcid.org/0000-0001-6484-1421">0000-0001-6484-1421</a> &nbsp;·&nbsp;
+    <a href="https://www.christian-neusser.de">www.christian-neusser.de</a>
+  </p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('ham').classList.toggle('active');
+    document.getElementById('navMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('ham').classList.remove('active');
+    document.getElementById('navMenu').classList.remove('open');
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const el = document.querySelector(a.getAttribute('href'));
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
